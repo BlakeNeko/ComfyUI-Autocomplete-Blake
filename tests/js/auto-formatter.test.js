@@ -210,6 +210,12 @@ describe('AutoFormatter Functions', () => {
                 const expected = 'tag1, tag2';
                 expect(formatPromptText(input)).toBe(expected);
             });
+
+            test('should remove empty tags and extra spaces around escape-bracket tags', () => {
+                const input = 'min \\(120716),    ,';
+                const expected = 'min \\(120716)';
+                expect(formatPromptText(input)).toBe(expected);
+            });
         });
 
         describe('with trimSurroundingSpaces enabled', () => {
