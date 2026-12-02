@@ -47,6 +47,12 @@ describe('AutoFormatter Functions', () => {
             expect(shouldAutoFormat('tag1, tag2', mockNodeInfo('CLIPTextEncode', 'text'))).toBe(true);
         });
 
+        test('should return true for tags ending with brackets or non-ASCII characters', () => {
+            expect(shouldAutoFormat('min \\(120716),    ,', mockNodeInfo('CLIPTextEncode', 'text'))).toBe(true);
+            expect(shouldAutoFormat('(masterpiece:1.2), (best quality:1.1),', mockNodeInfo('CLIPTextEncode', 'text'))).toBe(true);
+            expect(shouldAutoFormat('女孩, 蓝发,', mockNodeInfo('CLIPTextEncode', 'text'))).toBe(true);
+        });
+
         test('should return false if "word + comma" pattern is not found', () => {
             expect(shouldAutoFormat('hello world', mockNodeInfo('CLIPTextEncode', 'text'))).toBe(false);
             expect(shouldAutoFormat('tag1 tag2', mockNodeInfo('CLIPTextEncode', 'text'))).toBe(false);
