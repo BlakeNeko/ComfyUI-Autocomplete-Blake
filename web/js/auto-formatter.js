@@ -56,9 +56,12 @@ function shouldAutoFormat(text, nodeInfo) {
         return false; // Don't format numeric data or single-letter template patterns
     }
 
-    // 4. If text contains "word + comma" pattern, format it
-    const wordCommaPattern = /\w+\s*,/g;
-    if (trimmedText.match(wordCommaPattern)) {
+    // 4. If the text contains a tag followed by a comma, format it.
+    // [^\s,]+ (instead of \w+) also matches tags ending with parentheses or
+    // brackets, e.g. "min \(120716)," or "(masterpiece:1.2),", as well as
+    // non-ASCII tags such as "女孩,".
+    const tagCommaPattern = /[^\s,]+\s*,/;
+    if (tagCommaPattern.test(trimmedText)) {
         return true;
     }
 
